@@ -34,6 +34,13 @@ test('filters: service, date range and search', () => {
   assert.equal(m.filterRows(data.rows, { q: 'reassigned' }).length, 1); // flags are searchable too
 });
 
+test('search matches the labels shown on the page, and "fixed" finds every touched row', () => {
+  assert.equal(m.filterRows(data.rows, { q: 'service corrected' })[0].service, 'web-gateway');
+  const fixed = m.filterRows(data.rows, { q: 'fixed' });
+  assert.equal(fixed.length, 4); // moved row, sign fix, two missing p95
+  assert.ok(fixed.every((r) => r.flags.length > 0));
+});
+
 test('real data: search is red, everything else is green', () => {
   const s = m.summary(data);
   const byName = Object.fromEntries(s.services.map((x) => [x.service, x.status]));

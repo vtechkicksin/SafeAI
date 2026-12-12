@@ -25,6 +25,21 @@ function addDays(date, n) {
   return new Date(new Date(date + 'T00:00:00Z').getTime() + n * DAY_MS).toISOString().slice(0, 10);
 }
 
+// How each cleaning flag is shown on the page. Search matches these words too,
+// so what you can see is what you can search for.
+const FLAG_LABELS = {
+  reassigned: 'service corrected',
+  renamed: 'name fixed',
+  'cost-sign-fixed': 'cost sign fixed',
+  'p95-missing': 'no p95',
+};
+
+function searchText(r) {
+  const parts = [r.date, r.service, r.region, ...r.flags, ...r.flags.map((f) => FLAG_LABELS[f] || f)];
+  if (r.flags.length) parts.push('fixed on load'); // "fixed" finds every row the cleaning touched
+  return parts.join(' ').toLowerCase();
+}
+
 function filterRows(rows, { service, from, to, q } = {}) {
   const needle = (q || '').trim().toLowerCase();
   return rows.filter(
@@ -32,7 +47,7 @@ function filterRows(rows, { service, from, to, q } = {}) {
       (!service || r.service === service) &&
       (!from || r.date >= from) &&
       (!to || r.date <= to) &&
-      (!needle || [r.date, r.service, r.region, ...r.flags].some((v) => String(v).toLowerCase().includes(needle)))
+      (!needle || searchText(r).includes(needle))
   );
 }
 
@@ -196,4 +211,4 @@ function timeseries(data, { service, from, to } = {}) {
   };
 }
 
-module.exports = { RULE, addDays, filterRows, totals, windows, status, brief, summary, timeseries };
+module.exports = { RULE, FLAG_LABELS, addDays, filterRows, totals, windows, status, brief, summary, timeseries };

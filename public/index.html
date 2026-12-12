@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Morning page · Service usage</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23d4ff3a'/></svg>">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="/"><span class="sq" aria-hidden="true"></span>morning/ops</a>
+    <span class="bar-meta" id="data-meta">Loading…</span>
+  </header>
+
+  <main>
+    <div class="error-banner" id="error" role="alert" hidden></div>
+
+    <!-- 1. What needs me today, in plain words -->
+    <section class="brief" aria-labelledby="headline">
+      <p class="label"><span class="sq" aria-hidden="true"></span>Morning brief · <span id="window-label"></span></p>
+      <h1 id="headline">Loading…</h1>
+      <ul class="brief-lines" id="brief" aria-live="polite"></ul>
+      <details class="rule">
+        <summary>How the marks work</summary>
+        <p id="rule-text"></p>
+      </details>
+    </section>
+
+    <!-- Filters: kept in the URL so a view can be shared -->
+    <form class="filters" id="filters" aria-label="Filters">
+      <label>Service
+        <select id="f-service"><option value="">All services</option></select>
+      </label>
+      <label>From <input type="date" id="f-from"></label>
+      <label>To <input type="date" id="f-to"></label>
+      <button type="button" id="f-reset" class="ghost">Reset</button>
+    </form>
+
+    <!-- 2. The three numbers to decide from -->
+    <section class="kpis" id="kpis" aria-label="Key numbers"></section>
+
+    <!-- 3. Every service, worst first -->
+    <section class="panel" aria-labelledby="t-services">
+      <div class="panel-head">
+        <h2 id="t-services" class="label"><span class="sq" aria-hidden="true"></span>Services, worst first</h2>
+        <span class="hint">Last 7 days vs the 7 before. Click a service to focus on it.</span>
+      </div>
+      <div class="scroll">
+        <table class="table" id="services">
+          <thead><tr>
+            <th scope="col">Status</th><th scope="col">Service</th><th scope="col" class="num">Requests</th>
+            <th scope="col" class="num">Error rate</th><th scope="col" class="num">p95</th>
+            <th scope="col" class="num">Cost / 1M req</th><th scope="col">Error rate, daily</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. Over time -->
+    <section class="charts">
+      <figure class="panel">
+        <figcaption class="label"><span class="sq" aria-hidden="true"></span>Error rate per day</figcaption>
+        <div class="chart" id="chart-errors"></div>
+      </figure>
+      <figure class="panel">
+        <figcaption class="label"><span class="sq" aria-hidden="true"></span>p95 latency per day</figcaption>
+        <div class="chart" id="chart-p95"></div>
+      </figure>
+      <p class="hint chart-legend" id="chart-legend"></p>
+    </section>
+
+    <!-- 5. The rows themselves, searchable -->
+    <section class="panel" aria-labelledby="t-rows">
+      <div class="panel-head">
+        <h2 id="t-rows" class="label"><span class="sq" aria-hidden="true"></span>Daily rows</h2>
+        <label class="search">Search
+          <input type="search" id="f-q" placeholder="date, service, region or fix…" maxlength="100">
+        </label>
+      </div>
+      <p class="hint" id="rows-count"></p>
+      <div class="scroll">
+        <table class="table" id="rows">
+          <thead><tr>
+            <th scope="col">Date</th><th scope="col">Service</th><th scope="col">Region</th>
+            <th scope="col" class="num">Requests</th><th scope="col" class="num">Errors</th>
+            <th scope="col" class="num">Error rate</th><th scope="col" class="num">p95</th>
+            <th scope="col" class="num">Cost</th><th scope="col">Fixed on load</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <button type="button" class="ghost" id="rows-more" hidden></button>
+    </section>
+
+    <!-- 6. What we changed in the data, and why -->
+    <section class="panel" aria-labelledby="t-notes">
+      <div class="panel-head">
+        <h2 id="t-notes" class="label"><span class="sq" aria-hidden="true"></span>Data notes</h2>
+        <span class="hint">The raw file is never changed. These fixes are applied when it is loaded.</span>
+      </div>
+      <ul class="notes" id="notes"></ul>
+    </section>
+  </main>
+
+  <footer class="foot">Source: data/service-usage.json, cleaned on load. All times UTC.</footer>
+  <script src="/app.js"></script>
+</body>
+</html>

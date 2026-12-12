@@ -46,7 +46,10 @@ function readFilters(params, data) {
 }
 
 const routes = {
-  '/api/meta': (data) => ({ services: data.services, from: data.from, to: data.to, rowCount: data.rows.length, notes: data.notes }),
+  '/api/meta': (data) => ({
+    services: data.services, from: data.from, to: data.to, rowCount: data.rows.length,
+    notes: data.notes, flagLabels: metrics.FLAG_LABELS,
+  }),
   '/api/summary': (data, f) => metrics.summary(data, f),
   '/api/timeseries': (data, f) => metrics.timeseries(data, f),
   '/api/rows': (data, f) => {

@@ -25,6 +25,7 @@ test('GET /api/meta lists services, range and data notes', async () => {
   assert.equal(body.from, '2026-10-01');
   assert.equal(body.to, '2026-10-30');
   assert.ok(body.notes.some((n) => n.kind === 'reassigned'));
+  assert.equal(body.flagLabels['cost-sign-fixed'], 'cost sign fixed');
 });
 
 test('GET /api/summary flags search', async () => {
