@@ -1,0 +1,14 @@
+{
+  "name": "service-usage-dashboard",
+  "version": "1.0.0",
+  "description": "A morning dashboard for 30 days of service usage: what needs attention today.",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}
